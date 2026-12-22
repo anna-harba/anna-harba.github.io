@@ -1,0 +1,302 @@
+
+/* Anna Harba - Professional Portfolio */
+
+:root {
+    --background: #0f172a;
+    --card: #1e293b;
+    --primary: #38bdf8;
+    --text: #f8fafc;
+    --secondary: #94a3b8;
+    --border: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* Navigation */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav ul a {
+    color: var(--text);
+    font-size: 15px;
+}
+
+nav ul a:hover {
+    color: var(--primary);
+}
+
+/* Sections */
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 30px;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+section p {
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+/* Homepage */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #172e49 0%,
+        #0f172a 70%
+    );
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero h2 {
+    color: var(--primary);
+    font-size: clamp(22px, 4vw, 36px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    font-size: 18px;
+}
+
+.hero p:first-child {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--background);
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #7dd3fc;
+    transform: translateY(-3px);
+}
+
+/* About */
+
+#about {
+    max-width: 900px;
+    text-align: center;
+}
+
+/* Skills and Projects */
+
+.skills-grid,
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(260px, 1fr)
+    );
+    gap: 25px;
+}
+
+article {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+article h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+article p {
+    font-size: 15px;
+}
+
+.project-card span {
+    display: inline-block;
+    color: var(--primary);
+    background: #0f2940;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card p:last-child {
+    margin-top: auto;
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* Professional Experience */
+
+#experience article {
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary);
+}
+
+/* Contact */
+
+#contact {
+    text-align: center;
+}
+
+#contact a {
+    display: inline-block;
+    border: 1px solid var(--primary);
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin: 10px;
+}
+
+#contact a:hover {
+    background: var(--primary);
+    color: var(--background);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--secondary);
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+}
+
+/* Accessibility */
+
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav ul a {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 50px 20px;
+    }
+
+    section h2 {
+        font-size: 26px;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
